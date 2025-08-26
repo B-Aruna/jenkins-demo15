@@ -40,12 +40,8 @@ pipeline {
         }
         stage('Publish Test Results') {
             steps {
-                step([
-                    $class: 'JUnitResultArchiver',
-                    testResults: 'target/surefire-reports/*.xml',
-                    allowEmptyResults: true,
-                    healthScaleFactor: 0.0
-                ])
+                junit 'target/surefire-reports/*.xml'
+                sleep 5
             }
         }
         stage('Install Grype') {
